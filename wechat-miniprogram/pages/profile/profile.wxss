@@ -1,0 +1,43 @@
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78rpx;
+  border-bottom: 1rpx solid #eee7d8;
+}
+
+.profile-row:last-child {
+  border-bottom: 0;
+}
+
+.profile-row text {
+  color: #746c60;
+  font-size: 25rpx;
+}
+
+.profile-row b {
+  font-size: 28rpx;
+}
+
+.save {
+  width: 100%;
+}
+
+.share-card {
+  background: linear-gradient(135deg, #ffd84d, #fff4cf);
+}
+
+.share-title {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.share-copy {
+  display: block;
+  margin: 18rpx 0;
+  color: #4e3b00;
+  font-size: 27rpx;
+  line-height: 1.55;
+}

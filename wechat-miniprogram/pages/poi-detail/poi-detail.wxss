@@ -1,0 +1,34 @@
+.hero-card {
+  background: linear-gradient(135deg, #fff, #fff1bf);
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+
+.score-row view {
+  min-height: 112rpx;
+  padding: 18rpx;
+  border-radius: 22rpx;
+  background: rgba(31, 26, 19, .08);
+  box-sizing: border-box;
+}
+
+.score-row b {
+  display: block;
+  font-size: 38rpx;
+}
+
+.score-row text,
+.note {
+  color: #746c60;
+  font-size: 24rpx;
+}
+
+.note {
+  display: block;
+  margin-top: 20rpx;
+}

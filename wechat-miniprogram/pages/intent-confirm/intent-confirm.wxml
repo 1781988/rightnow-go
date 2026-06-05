@@ -1,0 +1,56 @@
+<view class="page confirm-page">
+  <view class="card header-card">
+    <view class="brand">
+      <image class="brand-logo" src="/assets/logo.png" mode="aspectFill" />
+      <view>
+        <text class="brand-title">AI 已解析</text>
+        <text class="brand-sub">确认后生成可执行路线</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">基础信息</view>
+    <view class="form-row">
+      <text>出发区域</text>
+      <input value="{{intent.location_anchor}}" data-field="location_anchor" bindinput="updateField" />
+    </view>
+    <view class="form-row">
+      <text>开始时间</text>
+      <input value="{{intent.start_time}}" data-field="start_time" bindinput="updateField" />
+    </view>
+    <view class="form-row">
+      <text>结束时间</text>
+      <input value="{{intent.end_time}}" data-field="end_time" bindinput="updateField" />
+    </view>
+    <view class="form-row">
+      <text>人均预算</text>
+      <input type="number" value="{{intent.budget_per_person}}" data-field="budget_per_person" bindinput="updateField" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">路线节奏</view>
+    <view class="grid-2">
+      <button wx:for="{{paceOptions}}" wx:key="value" class="choice {{intent.pace === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="selectPace">{{item.label}}</button>
+    </view>
+    <view class="section-title sub">交通偏好</view>
+    <view class="grid-2">
+      <button wx:for="{{transportOptions}}" wx:key="value" class="choice {{intent.transport_preference === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="selectTransport">{{item.label}}</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">偏好标签</view>
+    <view class="chips">
+      <text wx:for="{{intent.preferences}}" wx:key="*this" class="chip removable" data-index="{{index}}" bindtap="removePreference">{{item}} ×</text>
+    </view>
+    <view class="section-title sub">期望品类</view>
+    <view class="chips">
+      <text wx:for="{{intent.required_categories}}" wx:key="*this" class="chip removable" data-index="{{index}}" bindtap="removeCategory">{{item}} ×</text>
+    </view>
+  </view>
+
+  <button class="btn primary submit" loading="{{loading}}" bindtap="generateRoute">确认生成路线</button>
+  <view class="safe-bottom"></view>
+</view>

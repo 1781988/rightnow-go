@@ -1,0 +1,28 @@
+<view class="map-page">
+  <map
+    id="routeMap"
+    longitude="{{route.map.center.longitude}}"
+    latitude="{{route.map.center.latitude}}"
+    markers="{{route.map.markers}}"
+    polyline="{{route.map.polyline}}"
+    scale="14"
+    show-location
+    bindmarkertap="markerTap"
+  ></map>
+
+  <view class="panel">
+    <scroll-view scroll-x class="stop-tabs">
+      <view wx:for="{{route.timeline}}" wx:key="order" class="tab {{selected.order === item.order ? 'active' : ''}}" data-index="{{index}}" bindtap="selectStop">{{item.order}} {{item.poi.name}}</view>
+    </scroll-view>
+    <view class="card selected-card">
+      <view class="section-title">{{selected.poi.name}}</view>
+      <text class="muted">{{selected.category}} · {{selected.start_time}}-{{selected.end_time}}</text>
+      <text class="address">{{selected.poi.address}}</text>
+      <view class="chips">
+        <text class="chip">排队{{selected.poi.queue_minutes}}分钟</text>
+        <text class="chip">人均{{selected.poi.avg_price}}元</text>
+      </view>
+      <button class="btn primary" bindtap="openLocation">到这里去</button>
+    </view>
+  </view>
+</view>

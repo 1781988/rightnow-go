@@ -1,0 +1,31 @@
+<view class="page detail-page">
+  <view class="card hero-card">
+    <view class="section-title">{{poi.name}}</view>
+    <text class="muted">{{poi.address}}</text>
+    <view class="score-row">
+      <view><b>{{poi.score}}</b><text>评分</text></view>
+      <view><b>{{poi.avg_price}}</b><text>人均</text></view>
+      <view><b>{{poi.queue_minutes}}</b><text>排队分钟</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">适合场景</view>
+    <view class="chips">
+      <text wx:for="{{poi.scene_tags}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">AI 标签</view>
+    <view class="chips">
+      <text wx:for="{{poi.ai_tags}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+    <text class="note">营业时间：{{poi.opening_hours}}</text>
+  </view>
+
+  <view class="row">
+    <button class="btn primary flex" bindtap="openLocation">到这里去</button>
+    <button class="btn yellow flex" bindtap="useThisPoi">换成这家</button>
+  </view>
+</view>

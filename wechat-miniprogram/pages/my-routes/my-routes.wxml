@@ -1,0 +1,24 @@
+<view class="page routes-page">
+  <view class="card header-card">
+    <view class="section-title">路线记录</view>
+    <text class="muted">保存、完成和最近生成的路线会出现在这里。</text>
+    <button class="btn yellow profile-btn" bindtap="goProfile">管理偏好</button>
+  </view>
+
+  <view wx:if="{{!routes.length}}" class="card empty">
+    <view class="section-title">还没有路线</view>
+    <text class="muted">从首页生成第一条路线后，这里会自动记录。</text>
+  </view>
+
+  <view wx:for="{{routes}}" wx:key="route_id" class="card route-card">
+    <view class="route-title">{{item.summary.title}}</view>
+    <text class="muted">{{item.summary.total_duration_minutes}}分钟 · 人均{{item.summary.total_cost_estimated}} · {{item.timeline.length}}站</text>
+    <view class="chips">
+      <text wx:for="{{item.intent.preferences}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+    <view class="row">
+      <button class="btn primary flex" data-index="{{index}}" bindtap="reuseRoute">再走一次</button>
+      <button class="btn flex" data-index="{{index}}" bindtap="removeRoute">删除</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,46 @@
+<view class="page active-page">
+  <view class="card live">
+    <view class="section-title">当前行程状态</view>
+    <view class="live-grid">
+      <view><b>{{route.dynamic_status.current_location}}</b><text>当前位置</text></view>
+      <view><b>{{route.dynamic_status.next_stop}}</b><text>下一站</text></view>
+      <view><b>{{route.dynamic_status.weather}}</b><text>天气</text></view>
+      <view><b>{{progressText}}</b><text>行程进度</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">当前站</view>
+    <view wx:if="{{currentStop}}">
+      <text class="next-name">{{currentStop.poi.name}}</text>
+      <text class="muted">{{currentStop.start_time}}-{{currentStop.end_time}} · {{currentStop.category}}</text>
+      <text class="muted">{{currentStop.reason}}</text>
+      <view class="grid-2 trip-actions">
+        <button class="btn yellow" bindtap="markArrived">到达当前站</button>
+        <button class="btn primary" bindtap="advanceStop">前往下一站</button>
+      </view>
+      <button class="btn refresh" bindtap="refreshLocation">刷新当前位置</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">动态调整</view>
+    <view class="grid-2">
+      <button wx:for="{{triggers}}" wx:key="*this" class="btn" data-trigger="{{item}}" bindtap="adjust">{{item}}</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">下一站</view>
+    <view wx:if="{{nextStop}}">
+      <text class="next-name">{{nextStop.poi.name}}</text>
+      <text wx:if="{{currentStop.travel_to_next}}" class="muted">{{currentStop.travel_to_next.mode}} {{currentStop.travel_to_next.duration_minutes}}分钟 · {{currentStop.travel_to_next.distance_m}}米</text>
+      <text class="muted">{{nextStop.reason}}</text>
+    </view>
+    <view wx:else>
+      <text class="muted">没有下一站了，可以结束行程。</text>
+    </view>
+  </view>
+
+  <button class="btn primary finish" bindtap="finishTrip">结束行程</button>
+</view>

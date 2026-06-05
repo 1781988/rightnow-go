@@ -1,0 +1,21 @@
+.stop-title {
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.grid-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.danger {
+  background: #ffe0d8;
+  color: #9a2c17;
+}
+
+.submit {
+  width: 100%;
+}

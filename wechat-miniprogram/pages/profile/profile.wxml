@@ -1,0 +1,46 @@
+<view class="page profile-page">
+  <view class="card">
+    <view class="section-title">动态偏好画像</view>
+    <text class="muted">会根据收藏、替换和行程调整逐步沉淀。</text>
+  </view>
+
+  <view class="card">
+    <view class="section-title">常去区域</view>
+    <view class="chips">
+      <text wx:for="{{profile.areas}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">喜欢品类</view>
+    <view class="chips">
+      <text wx:for="{{profile.categories}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">口味与体验</view>
+    <view class="chips">
+      <text wx:for="{{profile.tastes}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="profile-row"><text>预算</text><b>{{profile.budget}}</b></view>
+    <view class="profile-row"><text>节奏</text><b>{{profile.pace}}</b></view>
+    <view class="profile-row"><text>交通</text><b>{{profile.transport}}</b></view>
+  </view>
+
+  <view wx:if="{{route.share_card}}" class="card share-card">
+    <view class="section-title">AI 行程复盘</view>
+    <text class="share-title">{{route.share_card.title}}</text>
+    <text class="muted">{{route.share_card.subtitle}}</text>
+    <text class="share-copy">{{route.share_card.copy}}</text>
+    <view class="chips">
+      <text wx:for="{{route.share_card.tags}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+    <text class="muted">{{route.share_card.qr_hint}}</text>
+  </view>
+
+  <button class="btn primary save" bindtap="saveProfile">保存偏好</button>
+</view>

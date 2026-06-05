@@ -1,0 +1,62 @@
+<view class="page index-page">
+  <view class="top">
+    <view class="brand">
+      <image class="brand-logo" src="/assets/logo.png" mode="aspectFill" />
+      <view>
+        <text class="brand-title">即刻路书</text>
+        <text class="brand-sub">AI 本地路线规划助手</text>
+      </view>
+    </view>
+    <button class="location" bindtap="tryGetLocation">{{city || '上海市'}}</button>
+  </view>
+
+  <view class="hero">
+    <text class="eyebrow">{{todayText}}</text>
+    <view class="hero-title">把想法变成有谱的路线</view>
+    <text class="hero-copy">结合当前位置、预算、排队、营业时间和推荐理由一起算。</text>
+    <text class="warm-line">{{warmLine}}</text>
+  </view>
+
+  <view class="card">
+    <view class="section-title">出行需求</view>
+    <textarea value="{{userInput}}" maxlength="240" bindinput="onInput" placeholder="{{inputPlaceholder}}" />
+    <view class="meta-row">
+      <picker mode="time" value="{{startTime}}" bindchange="onTimeChange">
+        <view class="pill">出发 {{startTime}}</view>
+      </picker>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="pill">结束 {{endTime}}</view>
+      </picker>
+      <view wx:if="{{location.city}}" class="pill">{{location.city}}</view>
+      <view wx:if="{{location.district}}" class="pill">{{location.district}}</view>
+      <view wx:if="{{location.landmark}}" class="pill">{{location.landmark}}</view>
+      <view wx:else class="pill warn">上海演示位置</view>
+    </view>
+    <text class="hint-line">预算和同行按钮作为补充条件；如果和文字冲突，会在生成前让你选择以哪边为准。</text>
+  </view>
+
+  <view class="card">
+    <view class="section-title">快捷场景</view>
+    <view class="scene-grid">
+      <button wx:for="{{scenes}}" wx:key="*this" class="scene {{selectedScene === item ? 'active' : ''}}" data-value="{{item}}" bindtap="selectScene">{{item}}</button>
+    </view>
+  </view>
+
+  <view class="grid-2">
+    <view class="card mini">
+      <view class="section-title">预算</view>
+      <view class="chips">
+        <text wx:for="{{budgets}}" wx:key="*this" class="chip {{budgetPerPerson === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="selectBudget">{{item}}/人</text>
+      </view>
+    </view>
+    <view class="card mini">
+      <view class="section-title">同行</view>
+      <view class="chips">
+        <text wx:for="{{companions}}" wx:key="*this" class="chip {{companion === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="selectCompanion">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn primary submit" loading="{{loading}}" bindtap="generateIntent">AI 生成路线</button>
+  <view class="safe-bottom"></view>
+</view>

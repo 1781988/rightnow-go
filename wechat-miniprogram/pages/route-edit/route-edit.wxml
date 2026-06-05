@@ -1,0 +1,19 @@
+<view class="page edit-page">
+  <view class="card">
+    <view class="section-title">路线调整</view>
+    <text class="muted">可以按你的节奏调整站点顺序，删掉不想去的地方，或换成更合适的一家。</text>
+  </view>
+
+  <view wx:for="{{route.timeline}}" wx:key="order" class="card edit-stop">
+    <view class="stop-title">{{item.order}}. {{item.poi.name}}</view>
+    <text class="muted">{{item.category}} · {{item.start_time}}-{{item.end_time}}</text>
+    <view class="grid-actions">
+      <button class="btn" data-index="{{index}}" bindtap="moveUp">上移</button>
+      <button class="btn" data-index="{{index}}" bindtap="moveDown">下移</button>
+      <button class="btn yellow" data-order="{{item.order}}" bindtap="replaceStop">换一家</button>
+      <button class="btn danger" data-index="{{index}}" bindtap="removeStop">删除</button>
+    </view>
+  </view>
+
+  <button class="btn primary submit" bindtap="recalc">重新计算路线</button>
+</view>

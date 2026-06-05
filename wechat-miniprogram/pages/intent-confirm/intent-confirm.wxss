@@ -1,0 +1,60 @@
+.confirm-page {
+  background: linear-gradient(180deg, #fff6cf 0%, #f7f4ea 45%, #efede6 100%);
+}
+
+.header-card {
+  padding: 24rpx;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 160rpx 1fr;
+  align-items: center;
+  gap: 16rpx;
+  min-height: 86rpx;
+  border-bottom: 1rpx solid #eee7d8;
+}
+
+.form-row:last-child {
+  border-bottom: 0;
+}
+
+.form-row text {
+  color: #746c60;
+  font-size: 25rpx;
+}
+
+input {
+  height: 72rpx;
+  color: #1f1a13;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.choice {
+  height: 82rpx;
+  border-radius: 22rpx;
+  background: #eee9df;
+  color: #1f1a13;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 82rpx;
+}
+
+.choice.active {
+  background: #1f1a13;
+  color: #fff;
+}
+
+.sub {
+  margin-top: 28rpx;
+}
+
+.removable {
+  background: #1f1a13;
+  color: #fff;
+}
+
+.submit {
+  width: 100%;
+}

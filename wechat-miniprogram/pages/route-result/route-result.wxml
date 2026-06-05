@@ -1,0 +1,94 @@
+<view class="page result-page">
+  <view class="card overview">
+    <view class="brand">
+      <image class="brand-logo" src="/assets/logo.png" mode="aspectFill" />
+      <view>
+        <text class="brand-title">{{route.summary.title}}</text>
+        <text class="brand-sub">{{route.summary.theme}}</text>
+      </view>
+    </view>
+    <view class="metrics">
+      <view><b>{{route.summary.total_duration_minutes}}</b><text>分钟</text></view>
+      <view><b>{{route.summary.total_cost_estimated}}</b><text>元/人</text></view>
+      <view><b>{{route.summary.total_walk_distance_m}}</b><text>米步行</text></view>
+    </view>
+    <view class="chips alert-row">
+      <text wx:for="{{route.summary.alerts}}" wx:key="*this" class="chip">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="map-preview card" bindtap="goMap">
+    <map longitude="{{route.map.center.longitude}}" latitude="{{route.map.center.latitude}}" markers="{{route.map.markers}}" polyline="{{route.map.polyline}}" scale="14" enable-scroll="false" enable-zoom="false"></map>
+    <view class="map-cover">查看完整地图</view>
+  </view>
+
+  <view class="card service-card">
+    <view class="section-label service-title">{{route.service_bundle.bundle_title}}</view>
+    <view class="service-metrics">
+      <view><b>{{route.service_bundle.coupon_count}}</b><text>优惠券</text></view>
+      <view><b>{{route.service_bundle.queue_count}}</b><text>可取号</text></view>
+      <view><b>{{route.service_bundle.booking_count}}</b><text>可预订</text></view>
+      <view><b>{{route.service_bundle.ride_segments}}</b><text>交通段</text></view>
+    </view>
+    <view class="grid-2 service-actions">
+      <button wx:for="{{route.service_bundle.entries}}" wx:key="*this" class="btn yellow" data-name="{{item}}" bindtap="serviceTap">{{item}}</button>
+    </view>
+    <text class="muted">预计可省 {{route.service_bundle.coupon_saving_estimated}} 元，正式接入后可承接团购、取号、预订和打车/骑行。</text>
+  </view>
+
+  <view class="section-label">时间线</view>
+  <view wx:for="{{route.timeline}}" wx:key="order" class="card stop">
+    <view class="stop-head">
+      <view class="order">
+        <b>{{item.order}}</b>
+        <text>{{item.start_time}}</text>
+      </view>
+      <view class="stop-main">
+        <view class="poi-title">{{item.poi.name}}</view>
+        <text class="muted">{{item.category}} · ★ {{item.poi.score}} · 人均{{item.poi.avg_price}}</text>
+        <text class="muted">{{item.poi.address}}</text>
+      </view>
+    </view>
+    <view class="reason">{{item.reason}}</view>
+    <view class="chips">
+      <text class="chip">停留{{item.poi.estimated_stay_minutes}}分钟</text>
+      <text class="chip">排队{{item.poi.queue_minutes}}分钟</text>
+      <text wx:if="{{item.travel_to_next}}" class="chip">{{item.travel_to_next.mode}} {{item.travel_to_next.duration_minutes}}分钟到下一站</text>
+    </view>
+    <view class="row actions">
+      <button class="btn yellow flex" loading="{{loadingOrder === item.order}}" data-order="{{item.order}}" bindtap="replacePoi">换一家</button>
+      <button class="btn flex" data-index="{{index}}" bindtap="goDetail">详情</button>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="btn" bindtap="regenerate">重规划</button>
+    <button class="btn" bindtap="goEdit">编辑</button>
+    <button class="btn" bindtap="saveRoute">保存</button>
+    <button class="btn" bindtap="shareRoute">分享</button>
+    <button class="btn primary" bindtap="goActiveTrip">开始</button>
+  </view>
+
+  <view wx:if="{{posterVisible}}" class="poster-mask">
+    <view class="poster-panel">
+      <view class="poster-head">
+        <view>
+          <view class="poster-title">Q版路线分享卡</view>
+          <text class="muted">可分享给好友或群聊</text>
+        </view>
+        <button class="poster-close" bindtap="closePoster">×</button>
+      </view>
+      <view class="poster-preview" bindtap="previewPoster">
+        <image wx:if="{{posterPath}}" src="{{posterPath}}" mode="widthFix" />
+        <view wx:else class="poster-loading">正在画一张可爱的路线卡...</view>
+      </view>
+      <view class="poster-actions">
+        <button class="btn" bindtap="savePoster">保存图片</button>
+        <button class="btn yellow" bindtap="previewPoster">预览大图</button>
+        <button class="btn primary" open-type="share">分享好友/群聊</button>
+      </view>
+    </view>
+  </view>
+
+  <canvas class="poster-canvas" canvas-id="sharePoster" width="640" height="900"></canvas>
+</view>

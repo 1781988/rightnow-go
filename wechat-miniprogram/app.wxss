@@ -1,0 +1,121 @@
+page {
+  background: #f7f4ea;
+  color: #191919;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+button::after {
+  border: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.brand-logo {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 22rpx;
+}
+
+.brand-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.brand-sub {
+  display: block;
+  color: #76706a;
+  font-size: 23rpx;
+}
+
+.card {
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  border: 1rpx solid rgba(39, 32, 24, .08);
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 18rpx 42rpx rgba(64, 45, 18, .08);
+  box-sizing: border-box;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.muted {
+  color: #7d756c;
+  font-size: 25rpx;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.chip {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #fff0be;
+  color: #5c4300;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn {
+  min-height: 82rpx;
+  padding: 0 24rpx;
+  border-radius: 22rpx;
+  background: #eee9df;
+  color: #1f1a13;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 82rpx;
+}
+
+.btn.primary {
+  background: #1f1a13;
+  color: #fff;
+}
+
+.btn.yellow {
+  background: #ffd84d;
+  color: #1f1a13;
+}
+
+.btn.flex {
+  flex: 1;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.safe-bottom {
+  height: 36rpx;
+}

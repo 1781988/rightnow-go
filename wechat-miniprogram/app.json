@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/intent-confirm/intent-confirm",
+    "pages/route-result/route-result",
+    "pages/route-map/route-map",
+    "pages/route-edit/route-edit",
+    "pages/active-trip/active-trip",
+    "pages/poi-detail/poi-detail",
+    "pages/my-routes/my-routes",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "即刻路书",
+    "navigationBarBackgroundColor": "#FFD84D",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F7F7",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于根据你的位置生成附近路线"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

@@ -45,10 +45,10 @@ ai-local-route-planner/
 ## 运行小程序
 
 1. 打开微信开发者工具。
-2. 导入项目目录：
+2. 克隆本仓库后，导入小程序目录：
 
 ```text
-E:\self\meituan_hks\ai-local-route-planner\wechat-miniprogram
+wechat-miniprogram
 ```
 
 3. 使用测试 AppID 或 `touristappid`。
@@ -59,18 +59,26 @@ E:\self\meituan_hks\ai-local-route-planner\wechat-miniprogram
 
 ## 运行后端
 
+在仓库根目录执行：
+
 ```powershell
-cd E:\self\meituan_hks\ai-local-route-planner\backend
+cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
+macOS 或 Linux 环境可使用：
+
+```bash
+source .venv/bin/activate
+```
+
 健康检查：
 
 ```text
-http://127.0.0.1:8000/health
+http://localhost:8000/health
 ```
 
 小程序请求地址：

@@ -45,10 +45,10 @@ ai-local-route-planner/
 ## Run The Mini Program
 
 1. Open WeChat DevTools.
-2. Import this directory:
+2. Clone this repository and import the mini program directory:
 
 ```text
-E:\self\meituan_hks\ai-local-route-planner\wechat-miniprogram
+wechat-miniprogram
 ```
 
 3. Use a test AppID or `touristappid`.
@@ -59,18 +59,26 @@ The mini program includes local mock data, so the core demo flow works even when
 
 ## Run The Backend
 
+Run the following commands from the repository root:
+
 ```powershell
-cd E:\self\meituan_hks\ai-local-route-planner\backend
+cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
+On macOS or Linux, activate the virtual environment with:
+
+```bash
+source .venv/bin/activate
+```
+
 Health check:
 
 ```text
-http://127.0.0.1:8000/health
+http://localhost:8000/health
 ```
 
 Mini Program API base:
